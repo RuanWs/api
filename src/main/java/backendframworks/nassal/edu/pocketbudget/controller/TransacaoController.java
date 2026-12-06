@@ -12,6 +12,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+import org.springdoc.core.annotations.ParameterObject;
 
 import java.net.URI;
 
@@ -35,6 +36,7 @@ public class TransacaoController {
 
     @GetMapping
     public PaginaResponse<TransacaoResponse> listar(
+            @ParameterObject
             @PageableDefault(size = 10, sort = "data", direction = Sort.Direction.DESC)
             Pageable pageable) {
         return transacaoService.listar(pageable);
